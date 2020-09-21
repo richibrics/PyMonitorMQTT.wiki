@@ -7,7 +7,7 @@ This file is written in YAML syntax. If you don't know how to make it work, [rea
 PyMonitorMQTT supports more than one broker connection simultaneously. Each monitor configuration must be placed in the 'brokers' key that will contatin a list. 
 
 ```
-brokers:
+monitors:
   - first element
   - second element
   - third element
