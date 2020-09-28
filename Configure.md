@@ -26,8 +26,8 @@ This element is a dict that will contain several options both mandatory and opti
 * mqtt_id: If your broker wants a specific mqtt id, it can be set from here [default: name options will be used]
 * send_interval*: Interval of seconds between sending two sensors' data
 * debug: Log more information such as topic subscription and data send events [default: False]
-* sensors: List of sensors to enable - check the following pages
-* commands: List of commands to enable - check the following pages
+* sensors*: List of sensors to enable - check the following pages
+* commands*: List of commands to enable - check the following pages
 
 \* Mandatory field
 
