@@ -27,3 +27,82 @@ sensors:
 As you can see you must place ':' after the sensor name and in the next line write (as dict) the option name followed by ':' and the value.
 
 *You can find the possible options for sensors and commands in the appropriate page*
+
+# Sensor list
+
+## Battery
+* Sensor name: Battery
+* Optional options:
+  * formatted_values
+* Mandatory options: None
+* Compatibility: Windows, macOS, Linux
+* Description: This sensor sends information about battery. It should only be used on laptop computers.
+* Default topics: 
+  1. `monitor/ClientName/battery/battery_level_percentage`
+      > Send battery level percentage (0-100) [%]
+  2. `monitor/ClientName/battery/battery_charging`
+      > Send True if battery is charging, else send False
+
+## Brightness
+* Sensor name: Brightness
+* Optional options:
+  * formatted_values
+* Mandatory options: None
+* Compatibility: Windows, macOS
+* Description: This sensor sends screen brightness percentage . It should only be used with brightness controllable displays.
+* Default topic: `monitor/ClientName/brightness/get` (0-100) [%]
+
+## Cpu
+* Sensor name: Cpu
+* Optional options:
+  * formatted_values
+  * advanced_information
+* Mandatory options: None
+* Compatibility: Windows, macOS*, Linux
+* Description: This sensor sends information about CPU.
+* Default topics:
+  1. `monitor/ClientName/cpu/cpu_used_percentage`
+      > Send the current system-wide CPU utilization as a percentage
+  2. `monitor/ClientName/cpu/cpu_count`
+      > Send the number of logical CPUs in the system
+  3. `monitor/ClientName/cpu/cpu_times/user` - Advanced
+      > Send time spent by normal processes executing in user mode; on Linux this also includes guest time
+  4. `monitor/ClientName/cpu/cpu_times/system` - Advanced
+      > Send time spent by processes executing in kernel mode
+  5. `monitor/ClientName/cpu/cpu_times/idle` - Advanced
+      > Send time spent doing nothing
+  6. `monitor/ClientName/cpu/cpu_stats/ctx_switches` - Advanced
+      > Send number of context switches (voluntary + involuntary) since boot
+  7. `monitor/ClientName/cpu/cpu_stats/interrupts` - Advanced
+      > Send number of interrupts since boot
+  8. `monitor/ClientName/cpu/cpu_freq/min` - Advanced
+      > Send minimum CPU frequency
+  9. `monitor/ClientName/cpu/cpu_freq/max` - Advanced
+      > Send maximum CPU frequency
+  10. `monitor/ClientName/cpu/cpu_freq/current` - Advanced
+      > Send current CPU frequency
+  11. `monitor/ClientName/cpu/cpu_avg_load/1minute` - Advanced*
+      > Send the average system load over the last minute
+  12. `monitor/ClientName/cpu/cpu_avg_load/5minutes` - Advanced*
+      > Send the average system load over the last 5 minutes
+  13. `monitor/ClientName/cpu/cpu_avg_load/15minutes` - Advanced*
+      > Send the average system load over the last 15 minutes
+
+\* Cpu load data not available for macOS
+Information from [psutil ReadTheDocs](https://psutil.readthedocs.io/en/latest/)
+
+
+## Cpu Temperatures
+* Sensor name: CpuTemperatures
+* Optional options: None
+* Mandatory options: None
+* Compatibility: Windows, Linux
+* Description: This sensor sends
+    * on Linux a list of CPU temperatures (one for core)
+    * on Window a single CPU temperatures. It needs 
+      * an external software named 'Open Hardware Monitor' that must be running when PyMonitorMQTT is ON. [Download it](https://openhardwaremonitor.org/downloads/)
+      * a pip module named 'wmi'. Install it with `python3 -m pip install wmi` 
+* Default topic: `monitor/ClientName/cpu/temperatures` (float or list) [°C]
+
+
+to be updated...
