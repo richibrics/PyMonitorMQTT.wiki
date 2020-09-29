@@ -17,10 +17,8 @@
   * formatted_values
 * Mandatory options: None
 * Compatibility: Windows, macOS
-* Description: This sensor sends information about screen brightness. It should only be used with brightness controllable displays.
-* Default topics:
-  1. `monitor/ClientName/brightness/get`
-      > Send brightness percentage (0-100) [%]
+* Description: This sensor sends screen brightness percentage . It should only be used with brightness controllable displays.
+* Default topic: `monitor/ClientName/brightness/get` (0-100) [%]
 
 ## Cpu
 * Sensor name: Cpu
@@ -51,12 +49,28 @@
       > Send maximum CPU frequency
   10. `monitor/ClientName/cpu/cpu_freq/current` - Advanced
       > Send current CPU frequency
-  11. `monitor/ClientName/cpu/cpu_avg_load/1minute` - Advanced
+  11. `monitor/ClientName/cpu/cpu_avg_load/1minute` - Advanced*
       > Send the average system load over the last minute
-  12. `monitor/ClientName/cpu/cpu_avg_load/5minutes` - Advanced
+  12. `monitor/ClientName/cpu/cpu_avg_load/5minutes` - Advanced*
       > Send the average system load over the last 5 minutes
-  13. `monitor/ClientName/cpu/cpu_avg_load/15minutes` - Advanced
+  13. `monitor/ClientName/cpu/cpu_avg_load/15minutes` - Advanced*
       > Send the average system load over the last 15 minutes
 
+\* Cpu load data not available for macOS
 Information from [psutil ReadTheDocs](https://psutil.readthedocs.io/en/latest/)
 
+
+## Cpu Temperatures
+* Sensor name: CpuTemperatures
+* Optional options: None
+* Mandatory options: None
+* Compatibility: Windows, Linux
+* Description: This sensor sends
+    * on Linux a list of CPU temperatures (one for core)
+    * on Window a single CPU temperatures. It needs 
+      * an external software named 'Open Hardware Monitor' that must be running when PyMonitorMQTT is ON. [Download it](https://openhardwaremonitor.org/downloads/)
+      * a pip module named 'wmi'. Install it with `python3 -m pip install wmi` 
+* Default topic: `monitor/ClientName/cpu/temperatures` (float or list) [°C]
+
+
+to be updated...
