@@ -89,6 +89,7 @@ As you can see you must place ':' after the sensor name and in the next line wri
       > Send the average system load over the last 15 minutes
 
 \* Cpu load data not available for macOS
+
 Information from [psutil ReadTheDocs](https://psutil.readthedocs.io/en/latest/)
 
 
