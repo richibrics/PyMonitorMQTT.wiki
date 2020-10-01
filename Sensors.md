@@ -105,4 +105,14 @@ Information from [psutil ReadTheDocs](https://psutil.readthedocs.io/en/latest/)
 * Default topic: `monitor/ClientName/cpu/temperatures` (float or list) [°C]
 
 
+## Desktop Environment
+* Sensor name: DesktopEnvironment
+* Optional options: 
+  * contents: must be dict that contains a 'value' key. It's used to force the Monitor to use that value
+* Mandatory options: None
+* Compatibility: Windows, macOS, Linux
+* Description: This sensor sends the name of the desktop environment running; will return 'base' on Windows and macOS. Must be used if there are specific commands running to permit them to run the proper action on your system (check them in Commands page).
+* Default topic: `monitor/ClientName/desktop_environment`
+
+
 to be updated...
