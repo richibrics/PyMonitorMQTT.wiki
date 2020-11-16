@@ -116,4 +116,98 @@ Information from [psutil ReadTheDocs](https://psutil.readthedocs.io/en/latest/)
 * Default topic: `monitor/ClientName/desktop_environment`
 
 
-to be updated...
+## Disk
+
+* Sensor name: Disk
+* Optional options: None
+* Mandatory options: None
+* Compatibility: Windows, macOS, Linux
+* Description: This sensor sends the percentage of disk used. Currently it only scans the boot disk, but will be improved with more volumes possibility.
+* Default topic: `monitor/ClientName/disk_used_percentage`
+
+
+## Network
+
+* Sensor name: Network
+* Optional options: None
+* Mandatory options: None
+* Compatibility: Windows, macOS, Linux
+* Description: This sensor sends the amount of bytes transmitted on the network, both received and sent.
+* Default topics:
+  1. `monitor/ClientName/network/bytes_recv`
+      > Send the received bytes amount
+  2. `monitor/ClientName/network/bytes_sent`
+      > Send the sent bytes amount
+
+
+## Operating System
+
+* Sensor name: Os
+* Optional options: None
+* Mandatory options: None
+* Compatibility: Windows, macOS, Linux
+* Description: This sensor sends the current operating system. 
+* Data: possibilities are:
+  * "Windows"
+  * "Linux"
+  * "macOS"
+* Default topic: `monitor/ClientName/operating_system`
+
+## Ram
+
+* Sensor name: Ram
+* Optional options:
+  * formatted_values
+  * advanced_information
+* Mandatory options: None
+* Compatibility: Windows, macOS, Linux
+* Description: This sensor sends information about RAM. All the memory values are represented in bytes.
+* Default topics:
+  1. `monitor/ClientName/ram/physical_memory/percentage`
+      > Send percentage of used memory
+  2. `monitor/ClientName/ram/swap_memory/percentage`
+      > Send percentage of used swap memory
+  3. `monitor/ClientName/ram/physical_memory/total` - Advanced
+      > Send total physical memory 
+  4. `monitor/ClientName/ram/physical_memory/available` - Advanced
+      > Send the memory that can be given instantly to processes without the system going into swap
+  5. `monitor/ClientName/ram/physical_memory/free` - Advanced
+      > Send the memory that isn't being used at all (zeroed) that is readily available
+  6. `monitor/ClientName/ram/physical_memory/used` - Advanced
+      > Send used memory
+  7. `monitor/ClientName/ram/swap_memory/total` - Advanced
+      > Send total swap memory
+  8. `monitor/ClientName/ram/swap_memory/used` - Advanced
+      > Send used swap memory
+  9. `monitor/ClientName/ram/swap_memory/free` - Advanced
+      > Send free swap memory
+    
+Information from [psutil ReadTheDocs](https://psutil.readthedocs.io/en/latest/)
+
+## Screenshot
+
+* Sensor name: Screenshot
+* Optional options: None
+* Mandatory options: None
+* Compatibility
+  * Windows, Linux
+  * macOS: to enable screen capture you have to
+    1. Run the script with the Screenshot sensor enabled
+    2. You will receive a privacy message. Now close the script
+    3. Open computer system's settings, then enter into Security and finally into Privacy
+    5. Open the lock on the bottom-left corner of the settings window
+    4. Scroll until you find "Screen recording" permission
+    6. In the list of apps with permission you'll find Python: ensure that the checkbox is checked
+    7. Close settings and start the script
+* Description: This sensor sends a picture of the screen.
+* Policy: Who is using the computer must know he's being recorded !
+* Default topic: `monitor/ClientName/screenshot`
+
+## Time
+
+* Sensor name: Time
+* Optional options: None
+* Mandatory options: None
+* Compatibility: Windows, macOS, Linux
+* Description: This sensor sends the current time when the message is sent
+* Default topic: `monitor/ClientName/message_time`
