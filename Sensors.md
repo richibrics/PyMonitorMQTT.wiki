@@ -4,9 +4,9 @@ Each sensor must be placed in the 'sensors' list in the `configuration.yaml` fil
 
 ```
 sensors:
-  - Sensor1
-  - Sensor2
-  - Sensor3
+  - Ram
+  - Disk
+  - Cpu
 ```
 
 To pass options to a Sensor, follow this example:
@@ -15,12 +15,12 @@ To pass options to a Sensor, follow this example:
 I want to set a custom_topic for the Screenshot sensor to receive the screen picture to a specific topic (test_topic/myphoto):
 
 sensors:
-  - Sensor1
+  - Cpu
   - Screenshot:
         custom_topics: 
           - test_topic/myphoto
-  - Sensor2
-  - Sensor3
+  - Disk
+  - Ram
 
 ```
 
