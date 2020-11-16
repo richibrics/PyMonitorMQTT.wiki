@@ -119,7 +119,8 @@ Information from [psutil ReadTheDocs](https://psutil.readthedocs.io/en/latest/)
 ## Disk
 
 * Sensor name: Disk
-* Optional options: None
+* Optional options: 
+  * formatted_values
 * Mandatory options: None
 * Compatibility: Windows, macOS, Linux
 * Description: This sensor sends the percentage of disk used. Currently it only scans the boot disk, but will be improved with more volumes possibility.
@@ -129,7 +130,8 @@ Information from [psutil ReadTheDocs](https://psutil.readthedocs.io/en/latest/)
 ## Network
 
 * Sensor name: Network
-* Optional options: None
+* Optional options:
+  * formatted_values
 * Mandatory options: None
 * Compatibility: Windows, macOS, Linux
 * Description: This sensor sends the amount of bytes transmitted on the network, both received and sent.
