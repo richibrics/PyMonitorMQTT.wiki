@@ -1,13 +1,13 @@
 
-#### Install Python
+## Install Python
 
 PyMonitorMQTT needs Python3.7 to run.
 You can install it [here](https://www.python.org/downloads/).
 
-#### Install PIP
+## Install PIP
 To install required packages you need [pip](https://www.makeuseof.com/tag/install-pip-for-python/)
 
-#### Dependencies
+### Dependencies
 To install dependencies all together, you only have to type in your terminal
 ```
 python3 -m pip install -r requirements.txt
